@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="최우석의 백엔드 개발 포트폴리오. U+tv 광고 로그 파이프라인, 윌라 오디오북 재생 처리, 광고 소재 인코딩 서비스 개선 사례.">
+  <title>최우석 | 백엔드 개발 포트폴리오</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142437;
+      --muted: #45566a;
+      --teal: #00685f;
+      --rule: #d6e1e8;
+      --paper: #fbfcfd;
+      --panel: #edf5f6;
+      --dark: #122735;
+      --light: #f2faf9;
+      --mint: #a2ecdb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #0e8d7b; outline-offset: 5px; }
+    p, h1, h2, h3, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.28; letter-spacing: -.04em; }
+    .shell { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+    .skip { position: fixed; top: .75rem; left: .75rem; padding: .6rem 1rem; background: white; color: var(--ink); transform: translateY(-200%); z-index: 5; }
+    .skip:focus { transform: none; }
+    .mast { background: var(--dark); color: var(--light); }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; min-height: 4.25rem; border-bottom: 1px solid #39515d; }
+    .brand { font-weight: 800; text-decoration: none; }
+    .bar nav { display: flex; gap: 1.25rem; font-size: .9rem; }
+    .bar nav a, footer a { text-underline-offset: .28em; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(3rem, 8vw, 7rem); }
+    .role { color: var(--mint); font-weight: 750; font-size: .95rem; }
+    h1 { margin: .3rem 0 1.1rem; font-size: clamp(3rem, 7vw, 5.3rem); }
+    .lead { max-width: 31rem; color: #dbebee; font-size: clamp(1.03rem, 2vw, 1.22rem); }
+    .metrics { display: grid; gap: 1.1rem; border-left: 1px solid #4d6b74; padding-left: clamp(1rem, 4vw, 2.4rem); }
+    .metrics div + div { border-top: 1px solid #39515d; padding-top: 1rem; }
+    .metrics dt { color: #daebee; font-size: .9rem; }
+    .metrics dd { color: var(--mint); font-size: clamp(1.7rem, 3.8vw, 2.9rem); font-weight: 850; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
+    .index { padding-block: 2.3rem; }
+    .index h2, .career h2 { font-size: 1.28rem; margin-bottom: 1rem; }
+    .index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .index a { display: block; height: 100%; padding: .9rem 1rem; border: 1px solid var(--rule); border-radius: .6rem; background: white; font-weight: 750; text-decoration: none; }
+    .index a:hover { border-color: var(--teal); color: var(--teal); }
+    .case { border-top: 1px solid var(--rule); padding-block: clamp(2.6rem, 6vw, 5rem); scroll-margin-top: 1rem; }
+    .case > header { display: grid; gap: .65rem; margin-bottom: 1.6rem; }
+    .context { color: var(--teal); font-size: .9rem; font-weight: 750; }
+    .case h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+    .summary { max-width: 49rem; color: var(--muted); font-size: 1.04rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr); gap: 1.6rem clamp(1.8rem, 5vw, 4rem); align-items: start; }
+    .story { display: grid; gap: 1.2rem; }
+    .story h3 { margin-bottom: .35rem; font-size: 1.16rem; }
+    .story p { color: var(--muted); }
+    .story p + p { margin-top: .55rem; }
+    .diagram { background: var(--panel); border: 1px solid var(--rule); border-radius: .8rem; padding: 1.25rem; }
+    .diagram figcaption { font-weight: 800; margin-bottom: .8rem; }
+    .diagram ol { display: grid; gap: .6rem; margin: 0; padding-left: 1.35rem; }
+    .diagram li { padding-left: .3rem; }
+    .diagram li::marker { color: var(--teal); font-weight: 750; }
+    .diagram small { display: block; font-size: .9rem; color: var(--muted); }
+    .path { display: grid; gap: .8rem; font-size: .94rem; }
+    .path dt { color: var(--teal); font-weight: 800; }
+    .path dd { margin-top: .15rem; }
+    .career { border-top: 1px solid var(--rule); padding-block: 2.3rem; }
+    .career ul { padding: 0; margin: 0; list-style: none; display: grid; gap: .6rem; }
+    .career li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; }
+    .career time, .period { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    footer { border-top: 1px solid var(--rule); padding-block: 1.25rem; color: var(--muted); }
+    footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+    @media (max-width: 45rem) {
+      .hero, .layout, .index ul { grid-template-columns: minmax(0, 1fr); }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 1px solid #39515d; padding: 1rem 0 0; }
+      .metrics div + div { border-top: 0; padding-top: 0; }
+    }
+    @media (max-width: 24rem) {
+      .shell { width: calc(100% - 1.75rem); }
+      .metrics { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      body, .mast { background: white; color: black; }
+      .mast p, .mast dt, .mast dd, .role { color: black; }
+      .shell { width: 100%; }
+      .hero { padding-block: 1rem; }
+      .bar, .index, footer, .skip { display: none; }
+      .case { padding-block: 1.2rem; }
+      .diagram { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="mast">
+    <div class="shell bar">
+      <a class="brand" href="#top">최우석</a>
+      <nav aria-label="주 메뉴"><a href="#projects">프로젝트</a><a href="#career">경력</a></nav>
+    </div>
+    <div class="shell hero">
+      <div>
+        <p class="role">백엔드 개발 포트폴리오</p>
+        <h1>최우석</h1>
+        <p class="lead">TV 광고 플랫폼과 윌라 오디오북에서 데이터 처리 흐름을 설계하고 백엔드 서비스를 운영했습니다. 로그 가공 시간을 줄이고, 재생 요청의 DB 부담과 인코딩 요청 유실 문제를 다뤘습니다.</p>
+      </div>
+      <dl class="metrics" aria-label="U+tv 광고 로그 프로젝트 주요 수치">
+        <div><dt>U+tv 광고 로그 수집 규모</dt><dd>일평균 3억 건</dd></div>
+        <div><dt>시간대별 데이터 가공 실행 시간</dt><dd>1시간 → 10분</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <nav class="index" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">프로젝트</h2>
+      <ul>
+        <li><a href="#ad-pipeline">U+tv 광고 로그 파이프라인</a></li>
+        <li><a href="#playback">윌라 오디오북 재생 처리</a></li>
+        <li><a href="#encoding">광고 소재 인코딩 서비스</a></li>
+      </ul>
+    </nav>
+
+    <article id="ad-pipeline" class="case" aria-labelledby="ad-heading">
+      <header>
+        <p class="context">애니포인트미디어 · 데이터 파이프라인 설계 및 구축</p>
+        <h2 id="ad-heading">일평균 3억 건의 U+tv 광고 로그를 처리하는 파이프라인 구축</h2>
+        <p class="summary">셋톱박스의 광고 로그를 실시간으로 수집하고, 광고 성과 조회에 필요한 시간대별 사용자 데이터를 가공했습니다.</p>
+      </header>
+      <div class="layout">
+        <div class="story">
+          <section>
+            <h3>수집과 가공</h3>
+            <p>Amazon Kinesis와 Apache NiFi로 광고 로그를 실시간 수집·가공하는 파이프라인을 설계하고 구축했습니다.</p>
+          </section>
+          <section>
+            <h3>가공 시간 단축</h3>
+            <p>AWS Glue(Spark) 작업에서 불필요한 조인과 로깅을 제거하고 쿼리를 재작성했습니다. 시간대별 사용자 데이터 가공 작업의 실행 시간을 <strong>1시간에서 10분으로</strong> 줄였습니다.</p>
+          </section>
+          <section>
+            <h3>적재 지연 감지</h3>
+            <p>설계 단계에서 시간대별 적재 지연을 판단할 기준 시각을 제안했습니다. 그 시각까지 적재가 끝나지 않으면 담당자가 즉시 알 수 있도록 모니터링을 구성했습니다.</p>
+          </section>
+        </div>
+        <figure class="diagram">
+          <figcaption>담당한 데이터 처리 단계</figcaption>
+          <ol>
+            <li><strong>광고 로그 수집·가공</strong><small>셋톱박스 · Kinesis · NiFi</small></li>
+            <li><strong>시간대별 사용자 데이터 가공</strong><small>AWS Glue · Spark</small></li>
+            <li><strong>적재 완료 여부 확인</strong><small>설계 단계에서 제안한 기준 시각으로 지연 감지</small></li>
+          </ol>
+        </figure>
+      </div>
+    </article>
+
+    <article id="playback" class="case" aria-labelledby="playback-heading">
+      <header>
+        <p class="context">인플루엔셜 · 윌라 오디오북 백엔드</p>
+        <h2 id="playback-heading">재생 응답 경로에서 DB 후처리 분리</h2>
+        <p class="summary">재생 요청마다 여러 테이블을 갱신하던 흐름을 분석하고, 응답에 필요한 작업과 이후에 수행할 작업을 구분했습니다.</p>
+      </header>
+      <div class="layout">
+        <div class="story">
+          <section>
+            <h3>비동기로 전환한 작업</h3>
+            <p>재생 기록 수집과 관련 테이블 갱신을 응답 경로에서 분리했습니다. 갱신 실패나 데이터 불일치에 대비해 예외 처리 흐름을 설계하고 검증 시나리오를 문서로 공유했습니다.</p>
+          </section>
+          <section>
+            <h3>반복되는 메인 DB 작업 감소</h3>
+            <p>갱신 빈도가 높은 일부 데이터를 Redis에서 관리하도록 변경해 재생 요청마다 발생하던 메인 DB 읽기·쓰기를 줄였습니다.</p>
+          </section>
+        </div>
+        <figure class="diagram">
+          <figcaption>재생 요청의 처리 범위</figcaption>
+          <dl class="path">
+            <div><dt>개선 전</dt><dd>재생 요청 처리와 기록 수집·테이블 갱신을 응답 경로에서 수행</dd></div>
+            <div><dt>개선 후</dt><dd>재생에 필요한 처리를 마치고 응답. 기록 수집·갱신은 비동기로 수행</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </article>
+
+    <article id="encoding" class="case" aria-labelledby="encoding-heading">
+      <header>
+        <p class="context">애니포인트미디어 · 비동기 작업 처리 재설계</p>
+        <h2 id="encoding-heading">광고 소재 인코딩을 독립 서비스로 분리</h2>
+        <p class="summary">코어 서버가 불안정할 때 인코딩 요청이 유실되는 문제에 대응해, 영상 업로드 이후의 인코딩 실행과 상태 관리를 다시 설계했습니다.</p>
+      </header>
+      <div class="layout">
+        <div class="story">
+          <section>
+            <h3>서비스 간 요청 전달</h3>
+            <p>코어 서버 내부의 비동기 호출을 RabbitMQ 메시지 전달로 바꿨습니다. Kotlin·Spring Boot 기반의 독립 서비스에서 인코딩 요청을 받아 실행하도록 구현했습니다.</p>
+          </section>
+          <section>
+            <h3>작업 상태 기록과 재처리</h3>
+            <p>PostgreSQL에 요청별 처리 상태를 기록하고, 실패한 작업을 확인해 다시 실행할 수 있도록 재처리 흐름을 설계했습니다.</p>
+          </section>
+        </div>
+        <figure class="diagram">
+          <figcaption>업로드 이후 인코딩 흐름</figcaption>
+          <ol>
+            <li><strong>인코딩 요청 전달</strong><small>RabbitMQ</small></li>
+            <li><strong>독립 서비스에서 인코딩 실행</strong><small>Kotlin · Spring Boot</small></li>
+            <li><strong>처리 상태 기록 및 재처리</strong><small>PostgreSQL에 작업별 상태 기록</small></li>
+          </ol>
+        </figure>
+      </div>
+    </article>
+
+    <section id="career" class="career" aria-labelledby="career-heading">
+      <h2 id="career-heading">경력</h2>
+      <ul>
+        <li><span><strong>애니포인트미디어</strong> · TV 광고 플랫폼 백엔드 개발·운영</span><span class="period">2023.11–2024.11</span></li>
+        <li><span><strong>인플루엔셜</strong> · 윌라 오디오북 백엔드 개발</span><span class="period">2022.02–2023.11</span></li>
+        <li><span><strong>세나클소프트</strong> · 프론트엔드 개발 인턴</span><span class="period">2020.12–2021.06</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="shell"><span>최우석 · 백엔드 개발 포트폴리오</span><a href="#top">맨 위로</a></div></footer>
+</body>
+</html>
